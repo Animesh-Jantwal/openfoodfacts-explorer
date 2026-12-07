@@ -62,6 +62,7 @@
 	src={getPackagingImage(product.lang || 'en')}
 	productCode={product.code}
 	alt={`Packaging photo (${product.lang || 'en'})`}
+	language={product.lang || 'en'}
 />
 <PackagingRecyclingInstructions bind:product />
 <PackagingComponentsEditor bind:product />

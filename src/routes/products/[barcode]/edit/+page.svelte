@@ -221,6 +221,14 @@
 		});
 	});
 
+	$effect(() => {
+		const latest = createProductStore(data);
+		if (latest === emptyProduct) return;
+		untrack(() => {
+			product.images = latest.images;
+		});
+	});
+
 	let comment = $state('');
 
 	const languageCodes = ISO6391.getAllCodes();

@@ -715,6 +715,7 @@
 				"select_image": "Select an Image",
 				"uploading": "Uploading...",
 				"upload_type": "Upload {type}",
+				"upload_photo": "Upload photo",
 				"unselecting": "Unselecting...",
 				"unselect_type": "Unselect {type}",
 				"unselect_image": "Unselect Image",

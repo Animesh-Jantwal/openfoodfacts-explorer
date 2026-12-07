@@ -27,6 +27,7 @@
 	import IconMdiDeleteSweep from '@iconify-svelte/mdi/delete-sweep';
 
 	import ImageButton from '../ImageButton.svelte';
+	import MissingImageUpload from './MissingImageUpload.svelte';
 	import {
 		getServingSizeValidationResult,
 		getNutritionIssues,
@@ -653,11 +654,15 @@
 			/>
 			<div class="tab-content p-6">
 				{#if nutritionImage == null}
-					<p class="mb-4 alert text-sm alert-warning sm:text-base">
-						{$_('product.edit.no_nutrition_image', {
-							values: { language: getLanguageName(code) }
+					<MissingImageUpload
+						productCode={product.code}
+						imageType="nutrition"
+						language={code}
+						message={$_('product.edit.no_nutrition_image', {
+							values: { language: getLanguageName(code) },
+							default: 'No nutrition image for language {language}'
 						})}
-					</p>
+					/>
 				{:else}
 					<div class="sticky top-4">
 						<ImageButton
