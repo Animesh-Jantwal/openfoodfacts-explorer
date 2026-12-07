@@ -16,7 +16,7 @@
 		selectAndCropImagesV3,
 		unselectImageV3
 	} from '#lib/api/product.js';
-	import type { ImageEditData } from '#lib/utils/imageEdit.js';
+	import { toImageGenerationParameters, type ImageEditData } from '#lib/utils/imageEdit.js';
 	import { getToastCtx } from '#lib/stores/toasts.js';
 	import { trackOffEvent } from '#lib/analytics.js';
 
@@ -313,26 +313,11 @@
 		rotationAngle: number
 	) {
 		try {
-			// Always use the same API, but include crop parameters only if there's actual cropping
-			const hasCropData = cropData.width > 0 && cropData.height > 0;
-
-			const params = {
-				angle: rotationAngle,
-				normalize: true,
-				white_magic: false,
-				...(hasCropData && {
-					x1: Math.round(cropData.x),
-					y1: Math.round(cropData.y),
-					x2: Math.round(cropData.x + cropData.width),
-					y2: Math.round(cropData.y + cropData.height)
-				})
-			};
-
 			const imageSelectionData = createImageSelectionWithCrop(
 				image.typeId,
 				activeLanguageCode,
 				image.imgid,
-				params
+				toImageGenerationParameters(cropData, rotationAngle)
 			);
 
 			await selectAndCropImagesV3(fetch, product.code, imageSelectionData);

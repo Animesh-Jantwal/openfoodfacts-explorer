@@ -5,6 +5,7 @@
 
 	import InfoTooltip from '../InfoTooltip.svelte';
 	import ImageButton from '../ImageButton.svelte';
+	import SelectedImageActions from '../images/SelectedImageActions.svelte';
 
 	import IconMdiFormatListBulleted from '@iconify-svelte/mdi/format-list-bulleted';
 	import IconMdiHelpCircleOutline from '@iconify-svelte/mdi/help-circle-outline';
@@ -159,22 +160,27 @@
 					<div class="flex flex-col gap-3">
 						<ImageButton src={getIngredientsImage(code) ?? undefined} productCode={product.code} />
 
-						<!-- OCR Button -->
-						<button
-							type="button"
-							class="btn self-start btn-outline btn-sm"
-							class:loading={ocrLoading}
-							disabled={ocrLoading}
-							onclick={() => performOCR(code)}
-						>
-							{#if ocrLoading}
-								<span class="loading h-4 w-4 loading-spinner"></span>
-								<span>Extracting ingredients...</span>
-							{:else}
-								<IconMdiTextRecognition class="h-4 w-4" />
-								<span>Extract ingredients from image</span>
+						<div class="flex flex-wrap gap-2">
+							<!-- OCR Button -->
+							<button
+								type="button"
+								class="btn self-start btn-outline btn-sm"
+								class:loading={ocrLoading}
+								disabled={ocrLoading}
+								onclick={() => performOCR(code)}
+							>
+								{#if ocrLoading}
+									<span class="loading h-4 w-4 loading-spinner"></span>
+									<span>Extracting ingredients...</span>
+								{:else}
+									<IconMdiTextRecognition class="h-4 w-4" />
+									<span>Extract ingredients from image</span>
+								{/if}
+							</button>
+							{#if editMode}
+								<SelectedImageActions {product} imageType="ingredients" language={code} />
 							{/if}
-						</button>
+						</div>
 					</div>
 				{:else}
 					<p class="mb-4 alert text-sm alert-warning sm:text-base">
