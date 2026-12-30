@@ -115,6 +115,7 @@
 
 		const nextSort = SORT_OPTIONS.find((opt) => opt.value === value) || SORT_OPTIONS[0];
 		const newUrl = new URL(page.url.href);
+		applySelectedFacets(newUrl);
 		newUrl.searchParams.set('sort_by', nextSort.value);
 		window.scrollTo(0, 0);
 		goto(newUrl.toString(), { reset: false });
@@ -127,8 +128,10 @@
 	}
 
 	function navigateToSearchPage(nextPage: number) {
+		const newUrl = new URL(getSearchPageUrl(nextPage), page.url.href);
+		applySelectedFacets(newUrl);
 		window.scrollTo(0, 0);
-		void goto(getSearchPageUrl(nextPage), { reset: false });
+		void goto(newUrl, { reset: false });
 	}
 
 	// Local state for UI facet toggling, synced with data.query from server
@@ -138,6 +141,16 @@
 	$effect(() => {
 		localFacets = parseLuceneFacets(data.query);
 	});
+
+	function applySelectedFacets(url: URL) {
+		const selectedQuery = toLuceneString(mainSearchTerm, localFacets);
+		const loadedQuery = toLuceneString(mainSearchTerm, parseLuceneFacets(data.query));
+
+		if (selectedQuery !== loadedQuery) {
+			url.searchParams.set('q', selectedQuery);
+			url.searchParams.set('page', '1');
+		}
+	}
 
 	let totalActiveFilters = $derived.by(() => {
 		let count = 0;
